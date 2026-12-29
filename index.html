@@ -3,145 +3,396 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viralene Herbal Blend | Daily Immune & Liver Support</title>
+  <title>BlesHealthMart | Viralene Herbal Blend – Immune & Liver Wellness</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f8faf9; color: #1f2933; line-height: 1.6; }
-    .top-bar { background: #14532d; color: #fff; text-align: center; padding: 10px; font-size: 14px; font-weight: bold; }
-    .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-    .hero { background: #ffffff; border-radius: 10px; padding: 30px 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 25px; }
-    .hero h1 { color: #14532d; font-size: 28px; margin-bottom: 12px; }
-    .hero p { font-size: 17px; color: #4b5563; margin-bottom: 20px; }
-    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; border: none; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #f3f7f4; color: #1f2933; line-height: 1.65; padding-bottom: 75px; }
+
+    /* Brand Header & Top Delivery Banner */
+    .top-bar {
+      background: #14532d;
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+    .brand-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #14532d;
+      letter-spacing: 0.5px;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 20px 15px; }
+
+    /* Card Sections */
+    .section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero { text-align: center; border-top: 5px solid #16a34a; }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 { color: #14532d; font-size: 28px; line-height: 1.3; margin-bottom: 14px; }
+    h2 { color: #14532d; font-size: 22px; margin-bottom: 14px; }
+    p { margin-bottom: 14px; font-size: 16px; color: #374151; }
+
+    /* Buttons */
+    .btn-wrap { text-align: center; margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 17px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+      transition: background 0.2s ease;
+    }
     .btn:hover { background: #15803d; }
-    .section { background: #ffffff; border-radius: 10px; padding: 25px 20px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .section h2 { color: #14532d; margin-bottom: 15px; font-size: 22px; }
-    ul { padding-left: 20px; margin-bottom: 15px; }
-    li { margin-bottom: 10px; }
-    .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
-    .card { border: 2px solid #d1fae5; border-radius: 8px; padding: 20px; text-align: center; background: #f0fdf4; }
-    .card h3 { color: #14532d; margin-bottom: 8px; }
-    .price { font-size: 24px; font-weight: bold; color: #16a34a; margin: 10px 0; }
-    .form-group { margin-bottom: 15px; }
-    label { display: block; font-weight: bold; margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
-    .disclaimer { font-size: 12px; color: #6b7280; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
+
+    /* Lists */
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    li { margin-bottom: 12px; font-size: 16px; color: #374151; }
+
+    /* Delivery Highlight Box */
+    .delivery-box {
+      background: #f0fdf4;
+      border: 2px dashed #16a34a;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .delivery-box p { margin-bottom: 8px; }
+    .delivery-box p:last-child { margin-bottom: 0; }
+
+    /* Packages Grid */
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border: 2px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 20px 15px;
+      text-align: center;
+      background: #f0fdf4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.popular {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .card h3 { color: #14532d; font-size: 18px; margin-bottom: 6px; }
+    .price { font-size: 26px; font-weight: bold; color: #15803d; margin: 10px 0; }
+    .card .btn { width: 100%; padding: 13px 16px; font-size: 16px; margin-top: 10px; }
+
+    /* Order Form */
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; color: #1f2933; }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #ffffff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #16a34a;
+    }
+
+    /* Footer Disclaimer */
+    .disclaimer {
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #d1d5db;
+    }
+
+    /* Sticky Bottom Buy Now Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #14532d;
+      color: #ffffff;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 999;
+    }
+    .sticky-bar span { font-size: 14px; font-weight: bold; }
+    .sticky-bar .btn { padding: 10px 22px; font-size: 15px; margin: 0; }
   </style>
 
-  <!-- PASTE YOUR META PIXEL BASE CODE BELOW THIS LINE -->
-  
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://facebook.net');
+    fbq('init', '1192738516825100');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://facebook.com" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
 
+  <!-- Top Announcement Bar -->
   <div class="top-bar">
-    Free Nationwide Delivery & Pay on Delivery Available Today
+    FREE DELIVERY NATIONWIDE • PAYMENT ON DELIVERY WITHIN ACCRA ONLY
+  </div>
+
+  <!-- Brand Header -->
+  <div class="brand-header">
+    BlesHealthMart
   </div>
 
   <div class="container">
-    <!-- Hero Section -->
-    <div class="hero">
-      <h1>Support Your Natural Immunity & Daily Vitality</h1>
-      <p>Formulated with traditional botanical extracts including <em>Phyllanthus amarus</em>, Turmeric (<em>Curcuma longa</em>), and Moringa to support liver wellness, antioxidant defense, and everyday energy.</p>
-      <a href="#order-form" class="btn">Order Now – Pay on Delivery</a>
+
+    <!-- Section 1: Hero -->
+    <div class="section hero">
+      <div class="badge">BlesHealthMart Botanical Wellness</div>
+      <h1>Restore Your Daily Strength, Liver Wellness & Natural Immune Defense</h1>
+      <p>Discover <strong>Viralene Herbal Blend</strong>—a concentrated botanical formula crafted from traditional herbs to help cleanse your system, support healthy liver function, and boost everyday stamina without harsh chemicals.</p>
+      
+      <div class="delivery-box">
+        <p><strong>Payment on Delivery Within Accra Only</strong></p>
+        <p><strong>Free Delivery Nationwide Across All Regions in Ghana</strong></p>
+      </div>
+
+      <div class="btn-wrap">
+        <a href="#order-form" class="btn">Buy Now</a>
+      </div>
     </div>
 
-    <!-- Key Benefits -->
+    <!-- Section 2: Benefits & Ingredients -->
     <div class="section">
-      <h2>Why Choose Our Botanical Formula?</h2>
+      <h2>Why Thousands Trust Viralene for Daily System Support</h2>
+      <p>Daily stress, processed foods, and environmental toxins can leave your immune system sluggish and drain your energy. Viralene combines potent plant extracts to support your body from the inside out:</p>
       <ul>
-        <li><strong>Immune System Support:</strong> Rich in natural plant antioxidants that help defend your body against daily oxidative stress.</li>
-        <li><strong>Liver & Detox Wellness:</strong> Crafted with traditional herbs known to support healthy liver function and digestion.</li>
-        <li><strong>Natural Energy & Stamina:</strong> Helps reduce everyday fatigue and supports overall physical resilience.</li>
-        <li><strong>Discreet Delivery:</strong> Packaged securely for your privacy with payment collected at your doorstep.</li>
+        <li><strong>Deep Antioxidant & Immune Defense:</strong> Formulated with <em>Phyllanthus amarus</em> (Stonebreaker) and Moringa to help protect cells from oxidative stress and keep your natural defenses strong.</li>
+        <li><strong>Gentle Liver & System Cleansing:</strong> Supports healthy liver enzyme function and natural detoxification so you feel lighter and more refreshed every morning.</li>
+        <li><strong>Sustained Energy & Vitality:</strong> Enriched with Turmeric (<em>Curcuma longa</em>) and Black Seed extract to fight everyday fatigue and restore physical resilience.</li>
+        <li><strong>100% Plant-Based & Discreetly Packaged:</strong> Zero artificial additives—sealed securely by BlesHealthMart for your privacy.</li>
       </ul>
+
+      <div class="btn-wrap">
+        <a href="#order-form" class="btn">Buy Now</a>
+      </div>
     </div>
 
-    <!-- Usage & Lifestyle -->
+    <!-- Section 3: Usage & Delivery Policy -->
     <div class="section">
-      <h2>Suggested Use</h2>
-      <p><strong>Adults (18+):</strong> Take 2 capsules twice daily (morning and evening) with a full glass of water after meals.</p>
-      <p style="margin-top: 10px;"><em>Note: Not recommended for pregnant or nursing women, or children under 18, unless advised by a healthcare professional.</em></p>
+      <h2>How to Use & Delivery Policy</h2>
+      <p><strong>Recommended Daily Routine:</strong> Take 2 capsules twice daily (morning and evening) with a full glass of water after meals. Stay consistent for 60 to 90 days alongside balanced nutrition and good hydration.</p>
+      
+      <div class="delivery-box">
+        <p><strong>Accra Customers (Pay on Delivery):</strong> Place your order below with zero upfront payment. Our Accra dispatch rider will bring your sealed package to your doorstep, and you pay cash or Mobile Money upon delivery.</p>
+        <p><strong>Outside Accra (Free Nationwide Delivery):</strong> Enjoy 100% free courier delivery to Kumasi, Takoradi, Tamale, Cape Coast, Sunyani, Ho, and every region across Ghana.</p>
+      </div>
+
+      <p style="font-size: 14px; color: #4b5563;"><em>Note: Intended for adults 18+. Not recommended for pregnant or nursing women unless advised by a doctor.</em></p>
+
+      <div class="btn-wrap">
+        <a href="#order-form" class="btn">Buy Now</a>
+      </div>
     </div>
 
-    <!-- Packages -->
+    <!-- Section 4: Packages & Pricing -->
     <div class="section">
-      <h2>Select Your Package</h2>
+      <h2>Select Your Quantity</h2>
+      <p>Click <strong>Buy Now</strong> under your preferred quantity below—all packages include <strong>Free Delivery Nationwide</strong>.</p>
+      
       <div class="packages">
         <div class="card">
-          <h3>Starter Pack (1 Bottle)</h3>
-          <p>1-Month Supply</p>
-          <div class="price">470 GHC</div>
-          <a href="#order-form" class="btn">Select 1 Bottle</a>
+          <div>
+            <h3>(1) ONE Bottle</h3>
+            <p>1-Month Supply + Free Delivery</p>
+            <div class="price">470 GHC</div>
+          </div>
+          <a href="#order-form" class="btn" onclick="selectQty('(1) ONE = 470')">Buy Now</a>
+        </div>
+
+        <div class="card popular">
+          <div>
+            <h3>(2) TWO Bottles</h3>
+            <p>2-Month Supply + Free Delivery</p>
+            <div class="price">770 GHC</div>
+          </div>
+          <a href="#order-form" class="btn" onclick="selectQty('(2) TWO = 770')">Buy Now</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>(4) FOUR Bottles</h3>
+            <p>4-Month Supply + Free Delivery</p>
+            <div class="price">1,370 GHC</div>
+          </div>
+          <a href="#order-form" class="btn" onclick="selectQty('(4) FOUR = 1370')">Buy Now</a>
         </div>
         <div class="card">
-          <h3>Value Pack (2 Bottles)</h3>
-          <p>2-Month Supply + Free Delivery</p>
-          <div class="price">770 GHC</div>
-          <a href="#order-form" class="btn">Select 2 Bottles</a>
+          <div>
+            <h3>(6) SIX Bottles</h3>
+            <p>6-Month Supply + Free Delivery</p>
+            <div class="price">2,100 GHC</div>
+          </div>
+          <a href="#order-form" class="btn" onclick="selectQty('(6) SIX = 2100')">Buy Now</a>
         </div>
+
         <div class="card">
-          <h3>Complete Pack (4 Bottles)</h3>
-          <p>Best Value + Free Delivery</p>
-          <div class="price">1,370 GHC</div>
-          <a href="#order-form" class="btn">Select 4 Bottles</a>
+          <div>
+            <h3>(8) EIGHT Bottles</h3>
+            <p>8-Month Supply + Free Delivery</p>
+            <div class="price">2,700 GHC</div>
+          </div>
+          <a href="#order-form" class="btn" onclick="selectQty('(8) EIGHT = 2700')">Buy Now</a>
         </div>
       </div>
     </div>
 
-    <!-- Cash on Delivery Order Form -->
+    <!-- Section 5: Order Form -->
     <div class="section" id="order-form">
-      <h2>Place Your Order (Pay on Delivery)</h2>
-      <p style="margin-bottom: 15px;">Please fill out the form below only if you are ready to receive your package.</p>
-      <form onsubmit="sendToWhatsApp(event)">
+      <h2>Complete Your BlesHealthMart Order</h2>
+      <p><strong>Payment on Delivery Within Accra Only • Free Delivery Nationwide.</strong> Please fill out the form only if you are ready to receive your package.</p>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
         <div class="form-group">
-          <label for="name">Full Name</label>
+          <label for="name">Name *</label>
           <input type="text" id="name" required placeholder="Enter your full name" />
         </div>
+
         <div class="form-group">
-          <label for="phone">Phone / WhatsApp Number</label>
-          <input type="tel" id="phone" required placeholder="e.g. 024XXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label for="package">Choose Package</label>
-          <select id="package">
-            <option value="1 Bottle - 470 GHC">1 Bottle - 470 GHC</option>
-            <option value="2 Bottles - 770 GHC">2 Bottles - 770 GHC</option>
-            <option value="4 Bottles - 1,370 GHC">4 Bottles - 1,370 GHC</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="address">Delivery Location / City & Landmark</label>
+          <label for="address">Address or Location *</label>
           <textarea id="address" rows="3" required placeholder="Enter your town, neighborhood, and nearest landmark"></textarea>
         </div>
-        <button type="submit" class="btn" style="width: 100%;">Confirm Order Now</button>
+
+        <div class="form-group">
+          <label for="phone">Phone number *</label>
+          <input type="tel" id="phone" required placeholder="e.g. 024XXXXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="altPhone">Alternate phone number</label>
+          <input type="tel" id="altPhone" placeholder="Optional backup number" />
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Quantity *</label>
+          <select id="quantity">
+            <option value="(1) ONE = 470">(1) ONE = 470 GHC</option>
+            <option value="(2) TWO = 770">(2) TWO = 770 GHC</option>
+            <option value="(4) FOUR = 1370">(4) FOUR = 1,370 GHC</option>
+            <option value="(6) SIX = 2100">(6) SIX = 2,100 GHC</option>
+            <option value="(8) EIGHT = 2700">(8) EIGHT = 2,700 GHC</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Buy Now – Confirm Order</button>
       </form>
     </div>
 
-    <!-- Disclaimer -->
+    <!-- Footer Disclaimer -->
     <div class="disclaimer">
-      <p><strong>Health Disclaimer:</strong> This herbal dietary supplement is intended to support general wellness and nutrition. It is not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional before starting any new supplement, especially if you are taking prescribed medications.</p>
-      <p style="margin-top: 8px;">This site is not affiliated with or endorsed by Facebook or Meta Platforms, Inc.</p>
+      <p><strong>BlesHealthMart Health Disclaimer:</strong> This herbal dietary supplement is intended to support general wellness and daily nutrition. It is not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional before starting any new supplement, especially if you are taking prescribed medications.</p>
+      <p style="margin-top: 8px;">&copy; 2026 BlesHealthMart. This website is not affiliated with or endorsed by Facebook or Meta Platforms, Inc.</p>
     </div>
+
+  </div>
+
+  <!-- Sticky Bottom Buy Now Bar -->
+  <div class="sticky-bar">
+    <span>Free Delivery Nationwide • Pay on Delivery in Accra</span>
+    <a href="#order-form" class="btn">Buy Now</a>
   </div>
 
   <script>
-    function sendToWhatsApp(e) {
+    const scriptURL = "https://google.com";
+
+    // Automatically selects the quantity in the dropdown when a user clicks Buy Now under any quantity card
+    function selectQty(qtyValue) {
+      document.getElementById("quantity").value = qtyValue;
+    }
+
+    async function submitOrder(e) {
       e.preventDefault();
-      // REPLACE WITH YOUR OWN WHATSAPP NUMBER (with country code, no + sign, e.g., 233200000000)
-      const businessNumber = "+233208643033"; 
-      
-      const name = document.getElementById("name").value;
-      const phone = document.getElementById("phone").value;
-      const pkg = document.getElementById("package").value;
-      const address = document.getElementById("address").value;
+      const btn = e.target.querySelector("button[type='submit']");
+      btn.disabled = true;
+      btn.textContent = "Submitting Order...";
 
-      // Trigger Meta Pixel Lead event if installed
-      if (typeof fbq === 'function') {
-        fbq('track', 'Lead');
+      const orderData = {
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        phone: document.getElementById("phone").value,
+        altPhone: document.getElementById("altPhone").value,
+        quantity: document.getElementById("quantity").value
+      };
+
+      try {
+        await fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderData)
+        });
+
+        // Fires Meta Pixel Lead event automatically on every order
+        if (typeof fbq === "function") {
+          fbq("track", "Lead");
+        }
+
+        alert("Thank you! Your BlesHealthMart order has been received. Our dispatch team will call you shortly to confirm delivery.");
+        document.getElementById("orderForm").reset();
+      } catch (error) {
+        alert("Something went wrong. Please check your internet connection and try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buy Now – Confirm Order";
       }
-
-      const message = `New Order Request:%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Package:* ${pkg}%0A*Address:* ${address}`;
-      window.open(`https://wa.me{businessNumber}?text=${message}`, "_blank");
     }
   </script>
 
