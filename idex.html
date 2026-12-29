@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Études – Architectural Excellence</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      font-weight: 500;
+      color: #444;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #000;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    /* Section titles */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 50px;
+      font-size: 1.1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #f9f9f9;
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* Resources */
+    .resources {
+      background: #fafafa;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .resource-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid #eee;
+    }
+
+    .resource-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .resource-box ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .resource-box li {
+      padding: 8px 0;
+      color: #444;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .resource-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #111;
+      font-weight: bold;
+    }
+
+    /* Testimonial */
+    .testimonial {
+      text-align: center;
+      padding: 60px 0;
+      background: #111;
+      color: #fff;
+    }
+
+    .testimonial blockquote {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .testimonial cite {
+      font-style: normal;
+      opacity: 0.8;
+    }
+
+    /* Blog / Watch Read Listen */
+    .blog-preview {
+      text-align: center;
+    }
+
+    .blog-card {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .blog-card .content {
+      padding: 24px;
+    }
+
+    .blog-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .blog-meta {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: #f5f5f5;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .newsletter-form button {
+      padding: 14px 24px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    /* Responsive nav */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">Études</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>A commitment to innovation and sustainability</h1>
+      <p>Études is a pioneering firm that seamlessly merges creativity and functionality to redefine architectural excellence.</p>
+      <a href="#about" class="btn">About us</a>
+    </div>
+  </section>
+
+  <!-- Passion / Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">A passion for creating spaces</h2>
+      <p class="section-subtitle">
+        Our comprehensive suite of professional services caters to a diverse clientele, ranging from homeowners to commercial developers.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Renovation and restoration</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+        <div class="service-card">
+          <h3>Continuous Support</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+        <div class="service-card">
+          <h3>App Access</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+        <div class="service-card">
+          <h3>Consulting</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+        <div class="service-card">
+          <h3>Project Management</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+        <div class="service-card">
+          <h3>Architectural Solutions</h3>
+          <p>Experience the fusion of imagination and expertise with Études Architectural Solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section resources" id="resources">
+    <div class="container">
+      <h2 class="section-title">An array of resources</h2>
+      <p class="section-subtitle">
+        Our comprehensive suite of professional services caters to a diverse clientele, ranging from homeowners to commercial developers.
+      </p>
+
+      <div class="resources-grid">
+        <div class="resource-box">
+          <h3>Études Architect App</h3>
+          <ul>
+            <li>Collaborate with fellow architects.</li>
+            <li>Showcase your projects.</li>
+            <li>Experience the world of architecture.</li>
+          </ul>
+        </div>
+        <div class="resource-box">
+          <h3>Études Newsletter</h3>
+          <ul>
+            <li>A world of thought-provoking articles.</li>
+            <li>Case studies that celebrate architecture.</li>
+            <li>Exclusive access to design insights.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial">
+    <div class="container">
+      <blockquote>
+        “Études has saved us thousands of hours of work and has unlocked insights we never thought possible.”
+      </blockquote>
+      <cite>
+        <strong>Annie Steiner</strong><br>
+        CEO, Greenprint
+      </cite>
+    </div>
+  </section>
+
+  <!-- Watch, Read, Listen -->
+  <section class="section blog-preview">
+    <div class="container">
+      <h2 class="section-title">Watch, Read, Listen</h2>
+      <div class="blog-card">
+        <div class="content">
+          <h3>yes</h3>
+          <div class="blog-meta">Oct 6, 2026 — by miguel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="contact">
+    <div class="container">
+      <h2>Join 900+ subscribers</h2>
+      <p>Stay in the loop with everything you need to know.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Études. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
